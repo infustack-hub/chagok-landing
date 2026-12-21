@@ -769,8 +769,8 @@ function frame() {
 
   // Makers' cup: rises in while #craft is pinned, turns with scroll and drag, then tips forward to show the foot.
   const cp = state.craft;
-  const craftIn = smooth(clamp01((cp - 0.1) / 0.14)) * smooth(clamp01((0.9 - cp) / 0.14));
-  const turn = clamp01((cp - 0.24) / 0.52);
+  const craftIn = smooth(clamp01(cp / 0.12)) * smooth(clamp01((1 - cp) / 0.12));
+  const turn = clamp01((cp - 0.1) / 0.78);
   if (!spin.down) { spin.rot += spin.vel; spin.vel *= 0.94; spin.tilt *= 0.93; }   // tilt settles back when let go
   craft.visible = craftIn > 0.001;
   craft.scale.setScalar((small ? 1.5 : 2.5) * (0.85 + 0.15 * craftIn));
@@ -931,7 +931,7 @@ document.fonts.ready.then(() => {
       { "--bg": "#EEF0E8", "--ink": "#16301F", "--ink-soft": "rgba(22,48,31,0.7)" },
       { "--bg": "#16301F", "--ink": "#EEF0E8", "--ink-soft": "rgba(238,240,232,0.68)", duration: 1, ease: "none", immediateRender: false }, 0)
     .fromTo(state, { light: 1 }, { light: 0, duration: 1, ease: "none", immediateRender: false }, 0);
-  ScrollTrigger.create({ trigger: "#craft", start: "top bottom", end: "bottom top", onUpdate: self => { state.craft = self.progress; } });
+  ScrollTrigger.create({ trigger: "#craft", start: "top top", end: "bottom bottom", onUpdate: self => { state.craft = self.progress; } });
 
   ScrollTrigger.refresh();
 });
