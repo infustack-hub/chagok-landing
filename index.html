@@ -184,7 +184,7 @@
   .craft .stage {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
     padding-left: clamp(16px, 8vw, 140px); padding-right: clamp(16px, 8vw, 140px);
-    cursor: grab; touch-action: pan-y;
+    cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
   }
   .craft .stage:active { cursor: grabbing; }
   .craft h2, .stir h2, .join h2 {
@@ -643,7 +643,16 @@ const craftGeo = new THREE.LatheGeometry([
 craftGeo.computeVertexNormals();
 {
   const pos = craftGeo.attributes.position, col = [], glaze = new THREE.Color("#A3BFA9"), clay = new THREE.Color("#B5946F");
-  for (let i = 0; i < pos.count; i++) { const c = pos.getY(i) < -0.585 ? clay : glaze; col.push(c.r, c.g, c.b); }
+  // Glaze runs down in a few uneven drips and pools near the foot, so turning the cup is visible.
+  const pool = new THREE.Color("#5F8C72"), c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i), a = Math.atan2(pos.getX(i), pos.getZ(i));
+    const drip = Math.max(0, Math.sin(a * 3 + Math.sin(a * 7) * 0.8)) ** 6;
+    const reach = THREE.MathUtils.smoothstep(0.45 - drip * 0.9, -0.55, y);   // drips reach higher where drip is strong
+    c.copy(glaze).lerp(pool, Math.min(1, reach * (0.35 + drip * 0.65)));
+    if (y < -0.585) c.copy(clay);
+    col.push(c.r, c.g, c.b);
+  }
   craftGeo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
 }
 const craft = new THREE.Mesh(craftGeo, new THREE.MeshPhysicalMaterial({
@@ -654,14 +663,15 @@ craft.visible = false;
 scene.add(craft);
 
 // Drag to spin, with a little inertia.
-const spin = { rot: 0, vel: 0, down: false, x: 0 };
+const spin = { rot: 0, vel: 0, tilt: 0, down: false, x: 0, y: 0 };
 const craftStage = document.querySelector(".craft .stage");
-craftStage.addEventListener("pointerdown", e => { spin.down = true; spin.x = e.clientX; });
+craftStage.addEventListener("pointerdown", e => { spin.down = true; spin.x = e.clientX; spin.y = e.clientY; craftStage.setPointerCapture(e.pointerId); });
 addEventListener("pointerup", () => { spin.down = false; });
 addEventListener("pointercancel", () => { spin.down = false; });
 addEventListener("pointermove", e => {
   if (!spin.down) return;
   spin.vel = (e.clientX - spin.x) * 0.012; spin.x = e.clientX; spin.rot += spin.vel;
+  spin.tilt = THREE.MathUtils.clamp(spin.tilt + (e.clientY - spin.y) * 0.008, -1.1, 1.1); spin.y = e.clientY;
 });
 
 let halfH = 1, halfW = 1, cupR = 1.7;
@@ -757,11 +767,11 @@ function frame() {
   const cp = state.craft;
   const craftIn = smooth(clamp01((cp - 0.1) / 0.14)) * smooth(clamp01((0.9 - cp) / 0.14));
   const turn = clamp01((cp - 0.24) / 0.52);
-  if (!spin.down) { spin.rot += spin.vel; spin.vel *= 0.94; }
+  if (!spin.down) { spin.rot += spin.vel; spin.vel *= 0.94; spin.tilt *= 0.93; }   // tilt settles back when let go
   craft.visible = craftIn > 0.001;
   craft.scale.setScalar((small ? 1.5 : 2.5) * (0.85 + 0.15 * craftIn));
   craft.position.set(small ? 0 : halfW * 0.42, (small ? -halfH * 0.3 : 0) - (1 - craftIn) * 3, 1.5);
-  craft.rotation.set(0.42 - smooth(clamp01((turn - 0.62) / 0.3)) * 1.55, turn * Math.PI * 2.2 + spin.rot + t * 0.05, 0);
+  craft.rotation.set(0.42 - smooth(clamp01((turn - 0.62) / 0.3)) * 1.55 + spin.tilt, turn * Math.PI * 2.2 + spin.rot + t * 0.05, 0);
   leaves.position.z = -craftIn * 28;                 // leaves retreat into the fog so the cup reads
   leaves.scale.setScalar(1 - craftIn * 0.999);
 
@@ -888,7 +898,7 @@ document.fonts.ready.then(() => {
     .to({}, { duration: 0.4 });
 
   // Stack: the page turns porcelain and pieces land one on another.
-  gsap.timeline({ scrollTrigger: { trigger: "#stack", start: "top 85%", end: "top 15%", scrub: 1 } })
+  gsap.timeline({ scrollTrigger: { trigger: "#stack", start: "top 85%", end: "top 15%", scrub: true } })
     .to(document.documentElement, { "--bg": "#EEF0E8", "--ink": "#16301F", "--ink-soft": "rgba(22,48,31,0.7)", duration: 1, ease: "none" }, 0)
     .to(state, { light: 1, duration: 1, ease: "none" }, 0);
 
