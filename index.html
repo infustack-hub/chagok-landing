@@ -162,6 +162,60 @@
   }
   .app h2 { font-family: var(--display); font-weight: 500; font-size: clamp(40px, 6.4vw, 96px); line-height: 1.1; letter-spacing: -0.035em; }
   .app p { margin-top: 20px; color: var(--ink-soft); max-width: 36ch; }
+  /* makers: the kiln door opens (clip-path reveal) */
+  .makers { height: 300vh; }
+  .makers .stage { padding-top: 0; }
+  .makers .before {
+    position: absolute; left: 0; right: 0; top: calc(var(--header-h) + 5vh); text-align: center; z-index: 1;
+    font-family: var(--display); font-weight: 300; font-size: clamp(28px, 3.6vw, 52px); letter-spacing: -0.03em;
+  }
+  .door { position: absolute; inset: 0; overflow: hidden; clip-path: inset(28% 36% 28% 36% round 28px); }
+  .door img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); }
+  .scrim { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, rgba(10,24,15,0) 35%, rgba(10,24,15,.8)); }
+  .makers .after {
+    position: absolute; left: clamp(16px, 8vw, 140px); right: clamp(16px, 8vw, 140px); bottom: clamp(48px, 10vh, 110px);
+    color: var(--porcelain); opacity: 0;
+  }
+  .makers .after h2 { font-family: var(--display); font-weight: 500; font-size: clamp(38px, 6vw, 92px); line-height: 1.1; letter-spacing: -0.035em; }
+  .makers .after p { margin-top: 18px; max-width: 36ch; color: rgba(238,240,232,.85); }
+
+  /* makers: the celadon cup is drawn in the fixed WebGL canvas; this stage only carries words and the drag */
+  .craft { height: 320vh; }
+  .craft .stage {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
+    padding-left: clamp(16px, 8vw, 140px); padding-right: clamp(16px, 8vw, 140px);
+    cursor: grab; touch-action: pan-y;
+  }
+  .craft .stage:active { cursor: grabbing; }
+  .craft h2, .stir h2, .join h2 {
+    font-family: var(--display); font-weight: 500; font-size: clamp(36px, 5vw, 76px); line-height: 1.12; letter-spacing: -0.035em;
+  }
+  .craft p, .stir p, .join p { margin-top: 22px; max-width: 32ch; color: var(--ink-soft); }
+  .craft .hint { margin-top: 32px; font-size: 13px; display: flex; align-items: center; gap: 10px; }
+  .craft .hint i { width: 28px; height: 1px; background: currentColor; }
+
+  /* makers: liquid reveal */
+  .stir {
+    min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(28px, 6vw, 100px);
+    padding: calc(var(--header-h) + 40px) clamp(16px, 8vw, 140px) 80px;
+  }
+  #stirCanvas {
+    display: block; width: min(36vw, 420px); aspect-ratio: 2 / 3; border-radius: 16px; cursor: crosshair; touch-action: pan-y;
+    box-shadow: 0 40px 80px -40px rgba(0,0,0,.6);
+  }
+
+  .join {
+    min-height: 80svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    padding: 0 clamp(16px, 8vw, 140px);
+  }
+  .join .mail {
+    margin-top: 36px; padding: 16px 30px; border-radius: 999px; text-decoration: none;
+    background: var(--matcha); color: var(--leaf-deep); font-weight: 600; transition: transform .3s, background .3s;
+  }
+  .join .mail:hover { background: var(--porcelain); transform: translateY(-2px); }
+  .join small { margin-top: 14px; color: var(--ink-soft); font-size: 14px; }
+  .links { display: flex; gap: 8px; }
+
   footer {
     background: var(--leaf-deep); color: var(--porcelain);
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
@@ -188,6 +242,13 @@
     /* pile fills what is left under the text; card size follows the viewport height so short in-app browsers fit */
     .pile { height: calc(100svh - var(--header-h) - 190px); }
     .piece { --pw: min(58vw, 34svh); width: var(--pw); margin-left: calc(var(--pw) / -2); margin-top: calc((var(--pw) + 64px) / -2); }
+    .craft .stage { grid-template-columns: 1fr; align-content: start; padding-top: calc(var(--header-h) + 20px); }
+    .craft h2, .stir h2, .join h2 { font-size: 34px; }
+    .craft p { margin-top: 12px; }
+    .craft .hint { margin-top: 14px; }
+    .stir { grid-template-columns: 1fr; justify-items: center; gap: 28px; }
+    #stirCanvas { width: min(78vw, calc((100svh - 200px) * 2 / 3)); }
+    .top a.news { padding: 6px 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .scroll-cue i { animation: none; }
@@ -202,7 +263,10 @@
   <a href="#" aria-label="차곡 홈">
     <svg class="logo" viewBox="0 0 113 37" role="img" aria-label="차곡"><path fill="currentColor" d="M44.352 36.8642V0.576191H50.752V1.85619H57.472V7.93619H50.752V36.8642H44.352ZM-2.92063e-05 30.5922C9.79197 26.5602 14.528 19.2642 16.256 12.9282V9.79219H1.79197V3.64819H16.256V0.000190735H22.656V3.64819H37.184V9.79219H22.656V12.8642C24.32 18.6242 29.12 25.2802 38.912 29.3122L36.608 34.8162C28.224 31.4242 22.784 25.9202 19.584 20.5442C16.512 26.4962 10.944 32.5762 2.30397 36.0962L-2.92063e-05 30.5922ZM60.655 23.1042V16.9602H83.567V11.6482H89.967V16.9602H112.879V23.1042H60.655ZM61.295 31.4242V25.2802H112.367V36.8642H105.967V31.4242H61.295ZM61.935 6.72019V0.576191H111.023V14.7202H104.623V6.72019H61.935Z"/></svg>
   </a>
-  <a class="news" href="#app">출시 소식</a>
+  <nav class="links">
+    <a class="news" href="#join">작가 입점</a>
+    <a class="news" href="#app">출시 소식</a>
+  </nav>
 </header>
 
 <main>
@@ -280,6 +344,42 @@
     </div>
   </section>
 
+  <section class="makers" id="makers">
+    <div class="stage">
+      <p class="before">가마 문을 열면,</p>
+      <div class="door"><img src="assets/post-image.jpg" alt="나무 쟁반 위에 놓인 찻잔과 백자 다관"><i class="scrim"></i></div>
+      <div class="after">
+        <h2>작가님의 작품이<br>주인공이 되는 곳.</h2>
+        <p>차곡은 차와 다구를 만드는 작가님을 위한 앱이에요. 작품마다 영상 피드가 붙고, 본 사람이 그 자리에서 주문해요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="craft" id="craft">
+    <div class="stage">
+      <div>
+        <h2>돌려 볼수록<br>보이는 것들.</h2>
+        <p>유약이 흐른 자리, 굽을 깎은 자국. 사진 한 장에 다 담기지 않는 작품을 차곡은 영상으로 보여드려요.</p>
+        <p class="hint"><i></i>끌어서 돌려 보세요</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stir" id="stir">
+    <div>
+      <h2>눈길이 머무는<br>그 순간에.</h2>
+      <p>사진을 휘저어 보세요. 흑백에 색이 번지듯, 피드를 넘기던 손님 눈앞에서 작품이 살아나요.</p>
+    </div>
+    <canvas id="stirCanvas" role="img" aria-label="휘저으면 흑백 사진에 색이 번지는 청화 다관 사진"></canvas>
+  </section>
+
+  <section class="join" id="join">
+    <h2>작품을 차곡에<br>올려 보세요.</h2>
+    <p>차와 다구를 만드는 작가님, 가마라면 누구나 입점을 문의할 수 있어요. 절차나 정산이 궁금한 것도 메일로 물어봐 주세요.</p>
+    <a class="mail" href="mailto:jun@dip-rest.com?subject=%EC%B0%A8%EA%B3%A1%20%EC%9E%85%EC%A0%90%20%EB%AC%B8%EC%9D%98">입점 문의하기</a>
+    <small>jun@dip-rest.com</small>
+  </section>
+
   <section class="app" id="app">
     <h2>곧 App Store에서<br>만나요.</h2>
     <p>지금은 테스트 버전으로 작가님들과 함께 다듬고 있어요. 출시되면 이 페이지에서 가장 먼저 알려드릴게요.</p>
@@ -311,7 +411,7 @@ const small = innerWidth < 760;
 
 // Shared scene state; GSAP tweens these, the render loop reads them.
 // alpha: entrance fade (time-based); dim/light: scroll-scrubbed, kept separate so scrubs never record a mid-entrance alpha.
-const state = { alpha: 0, dim: 1, g: 0, light: 0 };
+const state = { alpha: 0, dim: 1, g: 0, light: 0, craft: 0 };
 
 /* ---------- three.js: leaves, porcelain cup, tea ---------- */
 const canvas = document.getElementById("leaves");
@@ -523,6 +623,47 @@ cup.rotation.x = 0.95;                              // tip the opening toward th
 cup.visible = false;
 scene.add(cup);
 
+/* Celadon cup (청자 찻잔) for the makers section: crackled glaze, unglazed clay foot ring. */
+const crackle = tex(1024, 512, (x, w, h) => {
+  x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
+  x.strokeStyle = "rgba(70,92,78,0.07)"; x.lineWidth = 0.8;
+  for (let i = 0; i < 700; i++) {
+    let px = rnd(0, w), py = rnd(0, h);
+    x.beginPath(); x.moveTo(px, py);
+    for (let k = 0; k < 3; k++) { px += rnd(-16, 16); py += rnd(-16, 16); x.lineTo(px, py); }
+    x.stroke();
+  }
+});
+crackle.wrapS = THREE.RepeatWrapping;
+const craftGeo = new THREE.LatheGeometry([
+  ...spline([[0, -0.62], [0.3, -0.62], [0.31, -0.7], [0.4, -0.7], [0.42, -0.6], [0.53, -0.48], [0.63, -0.28], [0.68, 0], [0.7, 0.3], [0.73, 0.5]]),
+  new THREE.Vector2(0.735, 0.507), new THREE.Vector2(0.72, 0.52),
+  ...spline([[0.7, 0.51], [0.668, 0.3], [0.648, 0], [0.585, -0.3], [0.45, -0.5], [0, -0.55]]),
+], 160);
+craftGeo.computeVertexNormals();
+{
+  const pos = craftGeo.attributes.position, col = [], glaze = new THREE.Color("#A3BFA9"), clay = new THREE.Color("#B5946F");
+  for (let i = 0; i < pos.count; i++) { const c = pos.getY(i) < -0.585 ? clay : glaze; col.push(c.r, c.g, c.b); }
+  craftGeo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+}
+const craft = new THREE.Mesh(craftGeo, new THREE.MeshPhysicalMaterial({
+  vertexColors: true, map: crackle, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.06,
+  sheen: 0.3, sheenColor: new THREE.Color("#d8e8dc"), side: THREE.DoubleSide,
+}));
+craft.visible = false;
+scene.add(craft);
+
+// Drag to spin, with a little inertia.
+const spin = { rot: 0, vel: 0, down: false, x: 0 };
+const craftStage = document.querySelector(".craft .stage");
+craftStage.addEventListener("pointerdown", e => { spin.down = true; spin.x = e.clientX; });
+addEventListener("pointerup", () => { spin.down = false; });
+addEventListener("pointercancel", () => { spin.down = false; });
+addEventListener("pointermove", e => {
+  if (!spin.down) return;
+  spin.vel = (e.clientX - spin.x) * 0.012; spin.x = e.clientX; spin.rot += spin.vel;
+});
+
 let halfH = 1, halfW = 1, cupR = 1.7;
 function resize() {
   const w = innerWidth, h = innerHeight;
@@ -612,7 +753,19 @@ function frame() {
   leaves.instanceColor.needsUpdate = true;
   if (leaves.morphTexture) leaves.morphTexture.needsUpdate = true;
 
-  canvas.style.opacity = state.alpha * state.dim * (1 - state.light * 0.35);
+  // Makers' cup: rises in while #craft is pinned, turns with scroll and drag, then tips forward to show the foot.
+  const cp = state.craft;
+  const craftIn = smooth(clamp01((cp - 0.1) / 0.14)) * smooth(clamp01((0.9 - cp) / 0.14));
+  const turn = clamp01((cp - 0.24) / 0.52);
+  if (!spin.down) { spin.rot += spin.vel; spin.vel *= 0.94; }
+  craft.visible = craftIn > 0.001;
+  craft.scale.setScalar((small ? 1.5 : 2.5) * (0.85 + 0.15 * craftIn));
+  craft.position.set(small ? 0 : halfW * 0.42, (small ? -halfH * 0.3 : 0) - (1 - craftIn) * 3, 1.5);
+  craft.rotation.set(0.42 - smooth(clamp01((turn - 0.62) / 0.3)) * 1.55, turn * Math.PI * 2.2 + spin.rot + t * 0.05, 0);
+  leaves.position.z = -craftIn * 28;                 // leaves retreat into the fog so the cup reads
+  leaves.scale.setScalar(1 - craftIn * 0.999);
+
+  canvas.style.opacity = state.alpha * THREE.MathUtils.lerp(state.dim * (1 - state.light * 0.35), 1, craftIn);
   scene.fog.color.copy(darkBg).lerp(lightBg, state.light);
   camera.position.x = mouse.x * 0.35;
   camera.position.y = -mouse.y * 0.25;
@@ -621,6 +774,80 @@ function frame() {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+/* ---------- liquid reveal: stir the grey photo and colour shows through ---------- */
+{
+  const el = document.getElementById("stirCanvas");
+  const r = new THREE.WebGLRenderer({ canvas: el, antialias: false });
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const trail = document.createElement("canvas"); trail.width = trail.height = 256;
+  const tc = trail.getContext("2d"); tc.fillStyle = "#000"; tc.fillRect(0, 0, 256, 256);
+  const trailTex = new THREE.CanvasTexture(trail);
+  const photo = new THREE.TextureLoader().load("assets/hero.jpg");
+  photo.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uPhoto: { value: photo }, uTrail: { value: trailTex }, uTime: { value: 0 } },
+    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+    fragmentShader: `
+      uniform sampler2D uPhoto, uTrail; uniform float uTime; varying vec2 vUv;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+      void main(){
+        vec2 uv = vUv;
+        float n = noise(uv * 7.0 + uTime * 0.25) - 0.5;
+        float m = texture2D(uTrail, uv + n * 0.04).r;
+        float reveal = smoothstep(0.15, 0.55, m);
+        // bend the photo along the trail's slope so the edge reads as a water surface
+        float e = 0.012;
+        vec2 g = vec2(texture2D(uTrail, uv + vec2(e, 0)).r - texture2D(uTrail, uv - vec2(e, 0)).r,
+                      texture2D(uTrail, uv + vec2(0, e)).r - texture2D(uTrail, uv - vec2(0, e)).r);
+        vec3 col = texture2D(uPhoto, uv - g * 0.05).rgb;
+        vec3 mono = vec3(dot(col, vec3(0.299, 0.587, 0.114))) * vec3(0.94, 1.0, 0.96);
+        vec3 c = mix(mono, col, reveal) + length(g) * 0.35 * smoothstep(0.1, 0.3, m);
+        gl_FragColor = vec4(c, 1.0);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const sc = new THREE.Scene();
+  sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+  const cam = new THREE.Camera();
+  const size = () => r.setSize(el.clientWidth, el.clientHeight, false);
+  size(); addEventListener("resize", size);
+
+  let last = null, idle = 0, visible = false;
+  const pt = { x: 0.5, y: 0.5, fresh: false };
+  el.addEventListener("pointermove", e => {
+    const b = el.getBoundingClientRect();
+    pt.x = (e.clientX - b.left) / b.width; pt.y = (e.clientY - b.top) / b.height; pt.fresh = true;
+  });
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(el);
+  const blob = (x, y) => {
+    const g = tc.createRadialGradient(x, y, 0, x, y, 40);
+    g.addColorStop(0, "rgba(255,255,255,0.55)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    tc.fillStyle = g; tc.fillRect(x - 40, y - 40, 80, 80);
+  };
+  const clock2 = new THREE.Clock();
+  (function loop() {
+    requestAnimationFrame(loop);
+    if (!visible) return;
+    const t = clock2.getElapsedTime();
+    tc.fillStyle = "rgba(0,0,0,0.018)"; tc.fillRect(0, 0, 256, 256);   // the water slowly settles
+    let cur = null;
+    if (pt.fresh) { cur = { x: pt.x, y: pt.y }; pt.fresh = false; idle = 0; }
+    else if ((idle += 1 / 60) > 1.8 && !reduce) {                     // nobody stirring: stir by itself (also covers touch)
+      cur = { x: 0.5 + 0.32 * Math.sin(t * 1.5), y: 0.5 + 0.34 * Math.sin(t * 2.1 + 1) };
+    }
+    if (cur) {
+      const from = last || cur, steps = 6;
+      for (let i = 1; i <= steps; i++) blob((from.x + (cur.x - from.x) * i / steps) * 256, (from.y + (cur.y - from.y) * i / steps) * 256);
+      last = cur;
+    } else last = null;
+    trailTex.needsUpdate = true;
+    mat.uniforms.uTime.value = t;
+    r.render(sc, cam);
+  })();
+}
 
 /* ---------- GSAP ---------- */
 document.fonts.ready.then(() => {
@@ -675,6 +902,22 @@ document.fonts.ready.then(() => {
       i * 0.55);
   });
   pile.to({}, { duration: 0.6 });
+
+  // Makers: the kiln door opens into a full-bleed photo; the page turns dark again underneath it.
+  gsap.timeline({ scrollTrigger: { trigger: "#makers", start: "top top", end: "bottom bottom", scrub: 1 } })
+    .fromTo(".door", { clipPath: small ? "inset(32% 14% 32% 14% round 22px)" : "inset(28% 36% 28% 36% round 28px)" },
+      { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1, ease: "power2.inOut" }, 0)
+    .fromTo(".door img", { scale: 1.3 }, { scale: 1, duration: 1, ease: "power2.inOut" }, 0)
+    .to(".makers .before", { opacity: 0, y: -24, duration: 0.3 }, 0.1)
+    .to(".scrim", { opacity: 1, duration: 0.4 }, 0.8)
+    .to(".makers .after", { opacity: 1, duration: 0.4 }, 0.95)
+    .to({}, { duration: 0.5 });
+  gsap.timeline({ scrollTrigger: { trigger: "#craft", start: "top bottom", end: "top 55%", scrub: true } })
+    .fromTo(document.documentElement,
+      { "--bg": "#EEF0E8", "--ink": "#16301F", "--ink-soft": "rgba(22,48,31,0.7)" },
+      { "--bg": "#16301F", "--ink": "#EEF0E8", "--ink-soft": "rgba(238,240,232,0.68)", duration: 1, ease: "none", immediateRender: false }, 0)
+    .fromTo(state, { light: 1 }, { light: 0, duration: 1, ease: "none", immediateRender: false }, 0);
+  ScrollTrigger.create({ trigger: "#craft", start: "top bottom", end: "bottom top", onUpdate: self => { state.craft = self.progress; } });
 
   ScrollTrigger.refresh();
 });
