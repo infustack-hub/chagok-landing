@@ -40,7 +40,7 @@
   a { color: inherit; }
   :focus-visible { outline: 2px solid var(--matcha); outline-offset: 4px; border-radius: 4px; }
 
-  #leaves { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  #leaves { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; }
   main, .top, footer { position: relative; z-index: 1; }
 
   /* header */
@@ -406,6 +406,7 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
+ScrollTrigger.config({ ignoreMobileResize: true });   // no re-layout jumps when the mobile URL bar slides
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const small = innerWidth < 760;
 
@@ -416,7 +417,7 @@ const state = { alpha: 0, dim: 1, g: 0, light: 0, craft: 0 };
 /* ---------- three.js: leaves, porcelain cup, tea ---------- */
 const canvas = document.getElementById("leaves");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.25 : 2));
 renderer.setClearColor(0x000000, 0);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
@@ -675,8 +676,11 @@ addEventListener("pointermove", e => {
 });
 
 let halfH = 1, halfW = 1, cupR = 1.7;
+let lastW = 0, lastH = 0;
 function resize() {
-  const w = innerWidth, h = innerHeight;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (w === lastW && h === lastH) return;   // URL-bar scrolls fire resize without changing the canvas
+  lastW = w; lastH = h;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
@@ -789,7 +793,7 @@ requestAnimationFrame(frame);
 {
   const el = document.getElementById("stirCanvas");
   const r = new THREE.WebGLRenderer({ canvas: el, antialias: false });
-  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  r.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
   const trail = document.createElement("canvas"); trail.width = trail.height = 256;
   const tc = trail.getContext("2d"); tc.fillStyle = "#000"; tc.fillRect(0, 0, 256, 256);
   const trailTex = new THREE.CanvasTexture(trail);
@@ -822,7 +826,7 @@ requestAnimationFrame(frame);
   const sc = new THREE.Scene();
   sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
   const cam = new THREE.Camera();
-  const size = () => r.setSize(el.clientWidth, el.clientHeight, false);
+  const size = () => { if (el.width !== Math.round(el.clientWidth * r.getPixelRatio())) r.setSize(el.clientWidth, el.clientHeight, false); };
   size(); addEventListener("resize", size);
 
   let last = null, idle = 0, visible = false;
