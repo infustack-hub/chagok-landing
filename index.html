@@ -3,398 +3,326 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>차곡 | 어디선가 본 찻잔을, 차곡에서 바로</title>
-<meta name="description" content="차곡은 차와 다구를 짧은 영상으로 보고, 마음에 든 작품을 작가에게 바로 사는 앱이에요.">
+<title>차곡 | 차와 다구 작가 입점</title>
+<meta name="description" content="차곡은 차와 다구를 짧은 영상으로 보여 주고, 본 자리에서 바로 주문받는 앱이에요. 입점비와 월 이용료 없이 판매 수수료 10%로 시작하세요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
-    --leaf: #16301F;
-    --leaf-deep: #0F2317;
-    --steep: #2F5B3B;
-    --matcha: #A8BD7A;
-    --porcelain: #EEF0E8;
-    --liquor: #C8A659;
-    /* tweened by ScrollTrigger when the page turns to porcelain */
-    --bg: #16301F;
-    --ink: #EEF0E8;
-    --ink-soft: rgba(238, 240, 232, 0.68);
-    --display: "Hahmlet", serif;
-    --body: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+    --leaf: #16301F; --leaf-deep: #0F2317; --steep: #2F5B3B; --matcha: #A8BD7A; --porcelain: #EEF0E8; --glaze: #D5DED0; --go: #D6EE7E; /* apply buttons only */
+    --display: "Hahmlet", serif; --body: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+    --header-h: 76px; --gutter: clamp(20px, 6vw, 96px);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 17px;
-    line-height: 1.65;
-    word-break: keep-all;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-  }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--header-h); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { background: var(--leaf); color: var(--porcelain); font: 17px/1.65 var(--body); word-break: keep-all; -webkit-font-smoothing: antialiased; }
   img { display: block; max-width: 100%; }
   a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--matcha); outline-offset: 4px; border-radius: 4px; }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--matcha); outline-offset: 3px; }
+  .light :focus-visible { outline-color: var(--steep); }
+  h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: -0.035em; line-height: 1.18; text-wrap: balance; }
+  h2 { font-size: clamp(32px, 4.4vw, 60px); }
+  .lead { margin-top: 18px; max-width: 36em; opacity: .76; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+  .light { background: var(--porcelain); color: var(--leaf); }
+  .light + .light { margin-top: -1px; } /* hides the sub-pixel seam between two light sections */
+  .block { padding: clamp(88px, 12vw, 168px) 0; }
 
   #leaves { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; }
-  main, .top, footer { position: relative; z-index: 1; }
+  main, footer { position: relative; z-index: 1; }
 
-  /* header */
-  .top {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 5;
-    display: flex; justify-content: space-between; align-items: center;
-    height: var(--header-h); padding: 0 clamp(16px, 4vw, 56px);
-    /* solid band so scrolling content is cut off under the header instead of colliding with the logo */
-    background: var(--bg);
-  }
-  :root { --header-h: 88px; }
-  .stage { padding-top: var(--header-h); }
-  .logo { width: 84px; height: auto; color: var(--ink); }
-  .top a.news {
-    font-size: 14px; text-decoration: none; padding: 8px 16px;
-    border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 999px;
-    transition: background .3s, color .3s;
-  }
-  .top a.news:hover { background: var(--ink); color: var(--bg); }
+  .top { position: fixed; inset: 0 0 auto; z-index: 5; height: var(--header-h); padding: 0 var(--gutter); background: var(--leaf); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .logo { display: block; width: 76px; height: auto; }
+  .top nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+  .top nav a:not(.btn) { text-decoration: none; opacity: .8; }
+  .top nav a:not(.btn):hover { opacity: 1; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; border-radius: 12px; background: var(--go); color: var(--leaf-deep); font-weight: 700; text-decoration: none; white-space: nowrap; transition: background .2s; }
+  .btn:hover { background: #E6F8A4; }
+  .top .btn { min-height: 48px; padding: 0 22px; border-radius: 10px; font-size: 16px; }
 
-  /* hero */
-  .hero {
-    min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 0 clamp(16px, 4vw, 56px) clamp(56px, 10vh, 120px);
-  }
-  .hero h1 {
-    font-family: var(--display); font-weight: 500;
-    font-size: clamp(40px, 7.4vw, 112px); line-height: 1.12; letter-spacing: -0.035em;
-    max-width: 11em;
-  }
-  .hero p { margin-top: 28px; max-width: 34ch; color: var(--ink-soft); font-size: clamp(16px, 1.4vw, 19px); }
-  .scroll-cue { margin-top: 56px; display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--ink-soft); }
-  .scroll-cue i { display: block; width: 64px; height: 1px; background: currentColor; transform-origin: left; animation: cue 2.4s ease-in-out infinite; }
-  @keyframes cue { 0% { transform: scaleX(0); } 50% { transform: scaleX(1); transform-origin: left; } 51% { transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
+  .hero { min-height: 100svh; padding-top: calc(var(--header-h) + 32px); padding-bottom: clamp(28px, 6vh, 64px); display: flex; flex-direction: column; justify-content: flex-end; }
+  .hero h1 { font-size: clamp(42px, 8vw, 116px); line-height: 1.1; }
+  .hero .lead { font-size: clamp(17px, 1.5vw, 20px); margin-top: 26px; opacity: .85; }
+  .bar { margin-top: clamp(36px, 7vh, 72px); background: var(--porcelain); color: var(--leaf); border-radius: 18px; padding: 12px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; }
+  .bar ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .bar li { padding: 6px 20px; border-left: 1px solid rgba(22,48,31,.16); line-height: 1.4; }
+  .bar li:first-child { border: 0; }
+  .bar b { display: block; font-weight: 650; }
+  .bar span { font-size: 14px; opacity: .7; }
+  .bar .btn, .end .btn { min-height: 88px; padding: 0 48px; font-size: 23px; letter-spacing: -0.02em; }
+  .bar .btn { box-shadow: inset 0 0 0 2px var(--leaf); }
+  .dock { display: none; }
 
-  /* steep: the cup is drawn in WebGL, this layer only carries words */
-  .steep { height: 320vh; }
-  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-  .steep .words {
-    position: absolute; left: clamp(16px, 4vw, 56px); right: clamp(16px, 4vw, 56px); bottom: clamp(48px, 9vh, 96px);
-    display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;
-  }
-  .steep h2 {
-    font-family: var(--display); font-weight: 300;
-    font-size: clamp(36px, 5.6vw, 84px); line-height: 1.1; letter-spacing: -0.03em;
-  }
-  .steep p { max-width: 30ch; color: var(--ink-soft); }
-  .steep h2, .steep p { opacity: 0; }
+  .flow { margin-top: clamp(56px, 7vw, 104px); display: grid; gap: clamp(72px, 9vw, 136px); list-style: none; }
+  .flow > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(28px, 6vw, 96px); }
+  .flow h3 { font-size: clamp(24px, 2.5vw, 34px); line-height: 1.3; letter-spacing: -0.025em; font-weight: 650; }
+  .flow p { margin-top: 14px; opacity: .74; max-width: 28em; }
+  .view { background: var(--glaze); border-radius: 24px; height: 440px; display: grid; place-items: center; overflow: hidden; }
 
-  /* feed / phone */
-  .feed { height: 420vh; }
-  .feed .stage {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
-    gap: clamp(24px, 6vw, 120px); padding: 0 clamp(16px, 8vw, 140px);
-  }
-  .steps { list-style: none; display: grid; gap: 36px; max-width: 440px; }
-  .steps li { opacity: .28; transition: opacity .6s ease; }
-  .steps li.on { opacity: 1; }
-  .steps strong {
-    display: block; font-family: var(--display); font-weight: 500;
-    font-size: clamp(26px, 3vw, 42px); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 8px;
-  }
-  .steps span { color: var(--ink-soft); }
-  .phone {
-    width: 300px; height: 620px; border-radius: 48px; padding: 10px;
-    background: #0B1A10; box-shadow: 0 40px 90px -30px rgba(0,0,0,.55), inset 0 0 0 1.5px rgba(238,240,232,.12);
-  }
-  .screen { position: relative; width: 100%; height: 100%; border-radius: 38px; overflow: hidden; background: #000; }
-  .track { height: 300%; }
-  .slide { position: relative; height: 33.3334%; }
-  .slide img { width: 100%; height: 100%; object-fit: cover; }
-  .slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25) 0, transparent 22%, transparent 55%, rgba(0,0,0,.6) 100%); }
-  .meta { position: absolute; left: 16px; right: 16px; bottom: 22px; z-index: 1; color: #fff; font-size: 13px; }
-  .kiln { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 10px; }
-  .kiln img { width: 26px; height: 26px; border-radius: 50%; }
-  .card {
-    display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 12px;
-    background: rgba(255,255,255,.94); color: #222;
-  }
-  .card img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
-  .card b { display: block; font-size: 13px; }
-  .card small { font-size: 12px; color: #666; }
-  .sheet {
-    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; transform: translateY(105%);
-    background: #fff; color: #1d1d1d; border-radius: 22px 22px 0 0; padding: 14px 18px 26px;
-  }
-  .sheet .grab { width: 36px; height: 4px; border-radius: 2px; background: #ddd; margin: 0 auto 14px; }
-  .sheet .row { display: flex; justify-content: space-between; font-size: 14px; padding: 6px 0; }
-  .sheet button {
-    width: 100%; margin-top: 12px; padding: 13px; border: 0; border-radius: 10px;
-    background: var(--leaf); color: var(--porcelain); font: 600 15px var(--body);
-  }
+  .cover { display: grid; grid-template-columns: 208px 132px; gap: 16px; }
+  .cover .big { width: 208px; height: 340px; border-radius: 16px; background: url(assets/post-image.jpg) 30% 40% / 330% auto; transition: background-position .5s cubic-bezier(.2,.8,.2,1); }
+  .cells { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cells button { border: 0; border-radius: 8px; cursor: pointer; background: url(assets/post-image.jpg) 0 0 / 330% auto; }
+  .cells button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--glaze), 0 0 0 5px var(--steep); }
 
-  /* stack */
-  .stack { height: 340vh; }
-  .stack .stage {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
-    padding: 0 clamp(16px, 8vw, 140px); gap: 40px;
-  }
-  .stack h2 {
-    font-family: var(--display); font-weight: 500;
-    font-size: clamp(36px, 5vw, 76px); line-height: 1.12; letter-spacing: -0.035em; max-width: 10ch;
-  }
-  .stack p { margin-top: 24px; max-width: 32ch; color: var(--ink-soft); }
-  .pile { position: relative; height: min(70vh, 520px); }
-  .piece {
-    position: absolute; left: 50%; top: 50%; width: min(64vw, 280px); margin-left: calc(min(64vw, 280px) / -2); margin-top: -190px;
-    background: #fff; color: #1d1d1d; border-radius: 6px; padding: 12px 12px 16px;
-    box-shadow: 0 18px 40px -18px rgba(22,48,31,.45);
-  }
-  .piece img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; background: #f2f2ee; }
-  .piece b { display: block; margin-top: 12px; font-size: 15px; }
-  .piece small { color: #777; font-size: 13px; }
+  .phone { position: relative; width: 236px; height: 376px; align-self: end; border-radius: 36px 36px 0 0; border: 8px solid var(--leaf-deep); border-bottom: 0; background: url(assets/hero.jpg) center / cover; overflow: hidden; }
+  .buy { position: absolute; left: 10px; right: 10px; bottom: 16px; display: flex; gap: 10px; align-items: center; text-align: left; border: 0; border-radius: 12px; padding: 8px; background: #fff; color: #1d1d1d; font-size: 13px; line-height: 1.4; cursor: pointer; }
+  .buy img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; }
+  .buy b { display: block; }
+  .sheet { position: absolute; inset: auto 0 0; padding: 20px 16px; background: #fff; color: #1d1d1d; font-size: 14px; border-radius: 18px 18px 0 0; transform: translateY(100%); visibility: hidden; transition: transform .45s cubic-bezier(.2,.8,.2,1), visibility .45s; }
+  .open .sheet { transform: none; visibility: visible; }
+  .sheet div { display: flex; justify-content: space-between; padding: 5px 0; }
+  .sheet button { width: 100%; min-height: 44px; margin-top: 12px; border: 0; border-radius: 10px; background: var(--leaf); color: var(--porcelain); font-weight: 600; cursor: pointer; }
 
-  /* app / cta */
-  .app {
-    min-height: 90svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
-    padding: 0 clamp(16px, 8vw, 140px);
-  }
-  .app h2 { font-family: var(--display); font-weight: 500; font-size: clamp(40px, 6.4vw, 96px); line-height: 1.1; letter-spacing: -0.035em; }
-  .app p { margin-top: 20px; color: var(--ink-soft); max-width: 36ch; }
-  /* makers: the kiln door opens (clip-path reveal) */
-  .makers { height: 300vh; }
-  .makers .stage { padding-top: 0; }
-  .makers .before {
-    position: absolute; left: 0; right: 0; top: calc(var(--header-h) + 5vh); text-align: center; z-index: 1;
-    font-family: var(--display); font-weight: 300; font-size: clamp(28px, 3.6vw, 52px); letter-spacing: -0.03em;
-  }
-  .door { position: absolute; inset: 0; overflow: hidden; clip-path: inset(28% 36% 28% 36% round 28px); }
-  .door img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); }
-  .scrim { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, rgba(10,24,15,0) 35%, rgba(10,24,15,.8)); }
-  .makers .after {
-    position: absolute; left: clamp(16px, 8vw, 140px); right: clamp(16px, 8vw, 140px); bottom: clamp(48px, 10vh, 110px);
-    color: var(--porcelain); opacity: 0;
-  }
-  .makers .after h2 { font-family: var(--display); font-weight: 500; font-size: clamp(38px, 6vw, 92px); line-height: 1.1; letter-spacing: -0.035em; }
-  .makers .after p { margin-top: 18px; max-width: 36ch; color: rgba(238,240,232,.85); }
+  .orders { width: min(420px, 86%); background: #fff; border-radius: 16px; padding: 8px 20px; font-size: 15px; }
+  .orders div { display: grid; grid-template-columns: 48px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid #e6e9e1; }
+  .orders div:first-child { border: 0; }
+  .orders img { width: 48px; height: 48px; object-fit: contain; }
+  .orders small { display: block; color: #667066; font-size: 13px; }
+  .orders em { font-style: normal; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: var(--glaze); }
 
-  /* makers: the celadon cup is drawn in the fixed WebGL canvas; this stage only carries words and the drag */
-  .craft { height: 320vh; }
-  .craft .stage {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
-    padding-left: clamp(16px, 8vw, 140px); padding-right: clamp(16px, 8vw, 140px);
-    cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
-  }
+  .taste { padding-top: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+  .chips button { min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid rgba(22,48,31,.3); background: none; cursor: pointer; font-weight: 600; transition: background .2s, color .2s; }
+  .chips button[aria-pressed=true] { background: var(--leaf); border-color: var(--leaf); color: var(--porcelain); }
+  .shelf { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 44px; border-bottom: 10px solid var(--steep); }
+  .shelf li { text-align: center; padding: 0 8px 14px; font-size: 15px; font-weight: 600; opacity: .38; transition: opacity .3s; }
+  .shelf li.hit, .shelf.all li { opacity: 1; }
+  .shelf img { width: 100%; height: auto; }
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: 56px; }
+  .rules dt { font-weight: 650; font-size: 19px; }
+  .rules dd { margin-top: 8px; opacity: .74; }
+
+  .craft { height: 260vh; }
+  .craft .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
   .craft .stage:active { cursor: grabbing; }
-  .craft h2, .stir h2, .join h2 {
-    font-family: var(--display); font-weight: 500; font-size: clamp(36px, 5vw, 76px); line-height: 1.12; letter-spacing: -0.035em;
-  }
-  .craft p, .stir p, .join p { margin-top: 22px; max-width: 32ch; color: var(--ink-soft); }
-  .craft .hint { margin-top: 32px; font-size: 13px; display: flex; align-items: center; gap: 10px; }
-  .craft .hint i { width: 28px; height: 1px; background: currentColor; }
+  .craft .wrap { width: 100%; }
+  .craft .lead { max-width: 22em; }
 
-  /* makers: liquid reveal */
-  .stir {
-    min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(28px, 6vw, 100px);
-    padding: calc(var(--header-h) + 40px) clamp(16px, 8vw, 140px) 80px;
-  }
-  #stirCanvas {
-    display: block; width: min(36vw, 420px); aspect-ratio: 2 / 3; border-radius: 16px; cursor: crosshair; touch-action: pan-y;
-    box-shadow: 0 40px 80px -40px rgba(0,0,0,.6);
-  }
+  .fees { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 112px); align-items: end; margin-top: clamp(48px, 6vw, 88px); }
+  .fees dl { display: grid; }
+  .fees dl div { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(22,48,31,.18); }
+  .fees dd { font-size: clamp(40px, 5.4vw, 76px); font-weight: 650; letter-spacing: -0.045em; line-height: 1.15; }
+  .calc { background: var(--leaf); color: var(--porcelain); border-radius: 24px; padding: clamp(24px, 3vw, 40px); }
+  .calc label, .calc p { display: flex; justify-content: space-between; align-items: baseline; font-variant-numeric: tabular-nums; }
+  .calc input { width: 100%; height: 44px; accent-color: var(--matcha); cursor: pointer; }
+  .calc .get { margin-top: 14px; padding-top: 18px; border-top: 1px solid rgba(238,240,232,.22); }
+  .calc .get output { font-size: clamp(30px, 3.4vw, 46px); font-weight: 650; letter-spacing: -0.035em; color: var(--matcha); }
+  .calc small { display: block; margin-top: 14px; opacity: .7; font-size: 14px; }
 
-  .join {
-    min-height: 80svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
-    padding: 0 clamp(16px, 8vw, 140px);
-  }
-  .join .mail {
-    margin-top: 36px; padding: 16px 30px; border-radius: 999px; text-decoration: none;
-    background: var(--matcha); color: var(--leaf-deep); font-weight: 600; transition: transform .3s, background .3s;
-  }
-  .join .mail:hover { background: var(--porcelain); transform: translateY(-2px); }
-  .join small { margin-top: 14px; color: var(--ink-soft); font-size: 14px; }
-  .links { display: flex; gap: 8px; }
+  .faq { padding-top: 0; }
+  .faq .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 6vw, 96px); }
+  .faq h2 { font-size: clamp(30px, 3.4vw, 46px); }
+  details { border-bottom: 1px solid rgba(22,48,31,.18); }
+  summary { list-style: none; cursor: pointer; padding: 22px 0; font-size: 19px; font-weight: 600; display: flex; justify-content: space-between; gap: 20px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-weight: 400; font-size: 26px; line-height: 1; }
+  details[open] summary::after { content: "−"; }
+  details p { padding: 0 48px 26px 0; opacity: .78; }
 
-  footer {
-    background: var(--leaf-deep); color: var(--porcelain);
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
-    padding: 40px clamp(16px, 4vw, 56px); font-size: 13px;
-  }
-  footer .logo { color: var(--porcelain); width: 64px; }
-  footer span { color: rgba(238,240,232,.6); }
+  .end { min-height: 82svh; display: grid; align-content: center; }
+  .end h2 { font-size: clamp(38px, 6.4vw, 92px); }
+  .end .go { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+  footer { background: var(--leaf-deep); padding: 36px var(--gutter); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; }
+  footer span { opacity: .7; }
 
   @media (max-width: 760px) {
-    .feed .stage { grid-template-columns: 1fr; align-content: center; justify-items: center; gap: 28px; padding-top: 80px; }
-    .steps { gap: 10px; }
-    .steps li { display: none; text-align: center; }
-    .steps li.on { display: block; }
-    .phone { width: 232px; height: 480px; border-radius: 38px; padding: 8px; }
-    .screen { border-radius: 30px; }
     :root { --header-h: 64px; }
     .logo { width: 64px; }
-    .top a.news { padding: 6px 14px; font-size: 13px; }
-    .feed .stage { padding-top: calc(var(--header-h) + 12px); gap: 18px; }
-    .phone { height: min(480px, calc(100svh - var(--header-h) - 170px)); width: auto; aspect-ratio: 232 / 480; }
-    .stack .stage { grid-template-columns: 1fr; align-content: start; padding-top: calc(var(--header-h) + 16px); gap: 12px; }
-    .stack h2 { font-size: 34px; }
-    .stack p { margin-top: 10px; }
-    /* pile fills what is left under the text; card size follows the viewport height so short in-app browsers fit */
-    .pile { height: calc(100svh - var(--header-h) - 190px); }
-    .piece { --pw: min(58vw, 34svh); width: var(--pw); margin-left: calc(var(--pw) / -2); margin-top: calc((var(--pw) + 64px) / -2); }
-    .craft .stage { grid-template-columns: 1fr; align-content: start; padding-top: calc(var(--header-h) + 20px); }
-    .craft h2, .stir h2, .join h2 { font-size: 34px; }
-    .craft p { margin-top: 12px; }
-    .craft .hint { margin-top: 14px; }
-    .stir { grid-template-columns: 1fr; justify-items: center; gap: 28px; }
-    #stirCanvas { width: min(78vw, calc((100svh - 200px) * 2 / 3)); }
-    .top a.news { padding: 6px 12px; }
+    .top nav a:not(.btn) { display: none; }
+    .bar { grid-template-columns: 1fr; padding: 14px; }
+    .bar li { padding: 2px 10px; font-size: 14px; }
+    .bar li:first-child { padding-left: 4px; }
+    .bar span { font-size: 13px; }
+    .bar .btn, .end .btn { min-height: 68px; font-size: 21px; }
+    .end .btn { width: 100%; }
+    .docked .top .btn { visibility: hidden; }
+    .docked .dock { display: flex; position: fixed; z-index: 5; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); min-height: 62px; font-size: 19px; box-shadow: 0 6px 24px rgba(15,35,23,.35); }
+    footer { padding-bottom: 48px; }
+    .flow > li, .fees, .faq .wrap, .rules { grid-template-columns: 1fr; }
+    .view { height: 400px; }
+    .cover { grid-template-columns: 180px 112px; gap: 12px; }
+    .cover .big { width: 180px; height: 300px; }
+    .shelf { grid-template-columns: repeat(3, 1fr); row-gap: 20px; }
+    .craft .stage { align-items: flex-start; padding-top: calc(var(--header-h) + 32px); }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .scroll-cue i { animation: none; }
-    .steps li { transition: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { .cover .big, .sheet { transition: none; } }
 </style>
 </head>
 <body>
 <canvas id="leaves" aria-hidden="true"></canvas>
-
 <header class="top">
-  <a href="#" aria-label="차곡 홈">
-    <svg class="logo" viewBox="0 0 113 37" role="img" aria-label="차곡"><path fill="currentColor" d="M44.352 36.8642V0.576191H50.752V1.85619H57.472V7.93619H50.752V36.8642H44.352ZM-2.92063e-05 30.5922C9.79197 26.5602 14.528 19.2642 16.256 12.9282V9.79219H1.79197V3.64819H16.256V0.000190735H22.656V3.64819H37.184V9.79219H22.656V12.8642C24.32 18.6242 29.12 25.2802 38.912 29.3122L36.608 34.8162C28.224 31.4242 22.784 25.9202 19.584 20.5442C16.512 26.4962 10.944 32.5762 2.30397 36.0962L-2.92063e-05 30.5922ZM60.655 23.1042V16.9602H83.567V11.6482H89.967V16.9602H112.879V23.1042H60.655ZM61.295 31.4242V25.2802H112.367V36.8642H105.967V31.4242H61.295ZM61.935 6.72019V0.576191H111.023V14.7202H104.623V6.72019H61.935Z"/></svg>
-  </a>
-  <nav class="links">
-    <a class="news" href="#join">작가 입점</a>
-    <a class="news" href="#app">출시 소식</a>
+  <a href="#top" aria-label="차곡 홈"><svg class="logo" viewBox="0 0 113 37" role="img" aria-label="차곡"><path fill="currentColor" d="M44.352 36.8642V0.576191H50.752V1.85619H57.472V7.93619H50.752V36.8642H44.352ZM-2.92063e-05 30.5922C9.79197 26.5602 14.528 19.2642 16.256 12.9282V9.79219H1.79197V3.64819H16.256V0.000190735H22.656V3.64819H37.184V9.79219H22.656V12.8642C24.32 18.6242 29.12 25.2802 38.912 29.3122L36.608 34.8162C28.224 31.4242 22.784 25.9202 19.584 20.5442C16.512 26.4962 10.944 32.5762 2.30397 36.0962L-2.92063e-05 30.5922ZM60.655 23.1042V16.9602H83.567V11.6482H89.967V16.9602H112.879V23.1042H60.655ZM61.295 31.4242V25.2802H112.367V36.8642H105.967V31.4242H61.295ZM61.935 6.72019V0.576191H111.023V14.7202H104.623V6.72019H61.935Z"/></svg></a>
+  <nav aria-label="주요 메뉴">
+    <a href="#taste">추천 방식</a><a href="#fees">비용</a><a href="#faq">자주 묻는 질문</a>
+    <a class="btn" href="https://chagok-seller-c8n.pages.dev/apply">입점 신청하기</a>
   </nav>
 </header>
+<a class="btn dock" href="https://chagok-seller-c8n.pages.dev/apply">입점 신청하기</a>
 
-<main>
-  <section class="hero">
-    <h1 class="hero-title">어디선가 본 찻잔을,<br>차곡에서 바로.</h1>
-    <p class="hero-sub">차곡은 차와 다구를 짧은 영상으로 보고, 마음에 든 작품을 작가에게 바로 사는 앱이에요.</p>
-    <div class="scroll-cue hero-sub"><i></i>내려서 찻잎을 우려 보세요</div>
-  </section>
-
-  <section class="steep" id="steep">
-    <div class="stage">
-      <div class="words">
-        <h2>담그고,<br>잠깐 쉬어가요.</h2>
-        <p>찻잎이 다 풀리기까지 3분. 그동안 차곡에서 오늘 마실 차와 어울리는 잔을 찾아보세요.</p>
-      </div>
+<main id="top">
+  <section class="hero wrap">
+    <h1>좋은 찻잔은,<br>보여야 팔리니까요.</h1>
+    <p class="lead">차곡은 차와 다구를 짧은 영상으로 보여 주고, 본 자리에서 바로 주문받는 앱이에요.</p>
+    <div class="bar">
+      <ul aria-label="입점 신청 준비물">
+        <li><b>사업자등록번호</b><span>개인, 법인 모두 가능</span></li>
+        <li><b>작품 사진</b><span>3장부터 10장까지</span></li>
+        <li><b>브랜드 소개</b><span>10자 이상</span></li>
+      </ul>
+      <a class="btn" href="https://chagok-seller-c8n.pages.dev/apply">입점 신청하기</a>
     </div>
   </section>
 
-  <section class="feed" id="feed">
-    <div class="stage">
-      <ol class="steps">
-        <li class="on"><strong>넘겨 봐요</strong><span>차 우리는 장면과 작가의 작업을 세로 영상으로 넘겨 봐요.</span></li>
-        <li><strong>눌러 봐요</strong><span>영상에 나온 작품 카드를 누르면 상세 정보로 바로 이어져요.</span></li>
-        <li><strong>들여요</strong><span>작가에게 바로 주문하고, 배송도 앱에서 따라가요.</span></li>
+  <section class="light block" id="flow">
+    <div class="wrap">
+      <h2>올리고, 주문받고,<br>보내면 돼요.</h2>
+      <ol class="flow">
+        <li>
+          <div><h3>영상을 올리고<br>표지를 고르세요</h3><p>영상에서 가장 마음에 드는 장면을 표지로 정해요. 오른쪽 장면을 눌러 보세요.</p></div>
+          <div class="view"><div class="cover"><div class="big" role="img" aria-label="고른 표지"></div><div class="cells"></div></div></div>
+        </li>
+        <li>
+          <div><h3>손님은 영상에서<br>바로 주문해요</h3><p>영상 위 작품을 누르면 주문으로 이어져요. 작품을 찾으러 다른 곳에 갈 필요가 없어요.</p></div>
+          <div class="view"><div class="phone">
+            <button class="buy" type="button" aria-expanded="false" aria-controls="sheet"><img src="assets/hero.jpg" alt=""><span><b>청화 다관</b>48,000원</span></button>
+            <div class="sheet" id="sheet"><div><b>청화 다관</b><span>1개</span></div><div><span>작품 금액</span><b>48,000원</b></div><button type="button">닫기</button></div>
+          </div></div>
+        </li>
+        <li>
+          <div><h3>주문은 PC에서도<br>휴대폰에서도 챙겨요</h3><p>판매자 웹과 파트너 앱에서 주문, 발송, 문의, 정산을 확인해요.</p></div>
+          <div class="view"><div class="orders" role="img" aria-label="주문 목록 예시">
+            <div><img src="assets/tiles/chadogu-teacup-bowl.png" alt=""><span>분청 찻잔<small>2개</small></span><em>새 주문</em></div>
+            <div><img src="assets/tiles/chadogu-teapot.png" alt=""><span>백자 다관<small>1개</small></span><em>발송 준비</em></div>
+            <div><img src="assets/tiles/daje-green-tea.png" alt=""><span>우전 녹차<small>1개</small></span><em>배송 중</em></div>
+          </div></div>
+        </li>
       </ol>
-      <div class="phone" aria-hidden="true">
-        <div class="screen">
-          <div class="track">
-            <div class="slide">
-              <img src="assets/post-image.jpg" alt="">
-              <div class="meta">
-                <div class="kiln"><img src="assets/avatar-sample.jpg" alt="">장작 가마</div>
-                <div class="card"><img src="assets/product-thumb.jpg" alt=""><div><b>분청 사발</b><small>장작 가마</small></div></div>
-              </div>
-            </div>
-            <div class="slide">
-              <img src="assets/hero.jpg" alt="">
-              <div class="meta">
-                <div class="kiln"><img src="assets/avatar-sample.jpg" alt="">경기 가마</div>
-                <div class="card"><img src="assets/hero.jpg" alt=""><div><b>청화 다관</b><small>경기 가마</small></div></div>
-              </div>
-            </div>
-            <div class="slide">
-              <img src="assets/editorial-2.jpg" alt="">
-              <div class="meta">
-                <div class="kiln"><img src="assets/avatar-sample.jpg" alt="">경기 가마</div>
-                <div class="card"><img src="assets/editorial-2.jpg" alt=""><div><b>백자 찻잔</b><small>경기 가마</small></div></div>
-              </div>
-            </div>
-          </div>
-          <div class="sheet">
-            <div class="grab"></div>
-            <div class="row"><span>청화 다관</span><span>1개</span></div>
-            <div class="row"><span>배송</span><span>작가가 직접 보내요</span></div>
-            <button type="button" tabindex="-1">장바구니에 담기</button>
-          </div>
+    </div>
+  </section>
+
+  <section class="light block taste" id="taste">
+    <div class="wrap">
+      <h2>좋아할 손님에게<br>더 앞에서 보여요.</h2>
+      <p class="lead">손님이 고른 취향에 맞는 작품은 피드에서 더 앞쪽으로 와요. 손님이 되어 취향을 골라 보세요.</p>
+      <div class="chips" role="group" aria-label="취향 고르기"></div>
+      <ul class="shelf all" aria-live="polite"></ul>
+      <dl class="rules">
+        <div><dt>팔로워 수는 보지 않아요</dt><dd>피드 순서에 팔로워 수를 쓰지 않아서, 처음 입점한 작가님의 작품도 똑같이 섞여요.</dd></div>
+        <div><dt>한 브랜드가 몰리지 않아요</dt><dd>작품이 많은 브랜드의 영상만 이어서 나오지 않게 사이를 띄워요.</dd></div>
+        <div><dt>랭킹은 최근 7일로 정해요</dt><dd>주문과 조회를 함께 세고, 주문을 더 크게 봐요. 오래된 기록이 자리를 차지하지 않아요.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="craft" id="craft">
+    <div class="stage"><div class="wrap">
+      <h2>돌려 볼수록<br>보이는 것들.</h2>
+      <p class="lead">유약이 흐른 자리, 굽을 깎은 자국. 사진 한 장에 다 담기지 않는 작품을 영상으로 보여 주세요.</p>
+      <p class="lead">찻잔을 끌어서 돌려 보세요.</p>
+    </div></div>
+  </section>
+
+  <section class="light block" id="fees">
+    <div class="wrap">
+      <h2>팔린 만큼만 내세요.</h2>
+      <div class="fees">
+        <dl>
+          <div><dt>입점비</dt><dd>0원</dd></div>
+          <div><dt>월 이용료</dt><dd>0원</dd></div>
+          <div><dt>판매 수수료</dt><dd>10%</dd></div>
+        </dl>
+        <div class="calc">
+          <label for="price"><span>작품 금액</span><output id="priceOut"></output></label>
+          <input id="price" type="range" min="10000" max="500000" step="1000" value="48000">
+          <p><span>판매 수수료</span><output id="feeOut"></output></p>
+          <p class="get"><span>받는 금액</span><output id="getOut"></output></p>
+          <small>배송비와 환불은 뺀 예시예요. 구매확정된 금액을 한 달에 두 번 정산해요.</small>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="stack" id="stack">
-    <div class="stage">
+  <section class="light block faq" id="faq">
+    <div class="wrap">
+      <h2>자주 묻는 질문</h2>
       <div>
-        <h2>마음에 든 작품을 차곡차곡.</h2>
-        <p>좋아요한 다구, 팔로우한 가마, 주문한 작품이 한곳에 쌓여요.</p>
-      </div>
-      <div class="pile" aria-hidden="true">
-        <div class="piece"><img src="assets/ranking-product.png" alt=""><b>청자 다완</b><br><small>남의 가마</small></div>
-        <div class="piece"><img src="assets/new-product.jpg" alt=""><b>백자 찻잔</b><br><small>경기 가마</small></div>
-        <div class="piece"><img src="assets/editorial-1.jpg" alt=""><b>분청 사발</b><br><small>장작 가마</small></div>
-        <div class="piece"><img src="assets/editorial-3.jpg" alt=""><b>청자 다관</b><br><small>중인 가마</small></div>
-        <div class="piece"><img src="assets/product-thumb.jpg" alt=""><b>숙우</b><br><small>장작 가마</small></div>
+        <details open><summary>누가 입점할 수 있나요?</summary><p>차와 다구를 만들거나 파는 개인사업자와 법인사업자가 신청할 수 있어요. 사업자등록번호가 필요해요.</p></details>
+        <details><summary>통신판매업 신고를 아직 안 했어요.</summary><p>신청서에서 나중에 등록하는 것으로 고를 수 있어요. 신고 면제 대상이라면 그것도 고를 수 있어요.</p></details>
+        <details><summary>신청 결과는 어디서 보나요?</summary><p>차곡 팀이 신청서를 검토하고, 결과는 차곡 파트너에서 알려드려요. 반려되면 이유를 확인하고 고쳐서 다시 신청할 수 있어요.</p></details>
+        <details><summary>찻잔이나 다관에 필요한 기준이 있나요?</summary><p>입에 닿거나 차를 담는 제품은 식품용 기구 기준을 지켜야 해요. 기준에 맞지 않으면 판매가 중지될 수 있어요.</p></details>
+        <details><summary>차곡 앱은 언제 나오나요?</summary><p>지금은 테스트 버전으로 다듬고 있어요. 정식 출시 전에도 입점은 신청할 수 있어요.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="makers" id="makers">
-    <div class="stage">
-      <p class="before">가마 문을 열면,</p>
-      <div class="door"><img src="assets/post-image.jpg" alt="나무 쟁반 위에 놓인 찻잔과 백자 다관"><i class="scrim"></i></div>
-      <div class="after">
-        <h2>작가님의 작품이<br>주인공이 되는 곳.</h2>
-        <p>차곡은 차와 다구를 만드는 작가님을 위한 앱이에요. 작품마다 영상 피드가 붙고, 본 사람이 그 자리에서 주문해요.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="craft" id="craft">
-    <div class="stage">
-      <div>
-        <h2>돌려 볼수록<br>보이는 것들.</h2>
-        <p>유약이 흐른 자리, 굽을 깎은 자국. 사진 한 장에 다 담기지 않는 작품을 차곡은 영상으로 보여드려요.</p>
-        <p class="hint"><i></i>끌어서 돌려 보세요</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="stir" id="stir">
-    <div>
-      <h2>눈길이 머무는<br>그 순간에.</h2>
-      <p>사진을 휘저어 보세요. 흑백에 색이 번지듯, 피드를 넘기던 손님 눈앞에서 작품이 살아나요.</p>
-    </div>
-    <canvas id="stirCanvas" role="img" aria-label="휘저으면 흑백 사진에 색이 번지는 청화 다관 사진"></canvas>
-  </section>
-
-  <section class="join" id="join">
-    <h2>작품을 차곡에<br>올려 보세요.</h2>
-    <p>차와 다구를 만드는 작가님, 가마라면 누구나 입점을 문의할 수 있어요. 절차나 정산이 궁금한 것도 메일로 물어봐 주세요.</p>
-    <a class="mail" href="mailto:jun@dip-rest.com?subject=%EC%B0%A8%EA%B3%A1%20%EC%9E%85%EC%A0%90%20%EB%AC%B8%EC%9D%98">입점 문의하기</a>
-    <small>jun@dip-rest.com</small>
-  </section>
-
-  <section class="app" id="app">
-    <h2>곧 App Store에서<br>만나요.</h2>
-    <p>지금은 테스트 버전으로 작가님들과 함께 다듬고 있어요. 출시되면 이 페이지에서 가장 먼저 알려드릴게요.</p>
+  <section class="end wrap" id="apply">
+    <h2>다음 작품은<br>차곡에서 보여 주세요.</h2>
+    <div class="go"><a class="btn" href="https://chagok-seller-c8n.pages.dev/apply">입점 신청하기</a><span>궁금한 점은 <a href="mailto:jun@dip-rest.com">jun@dip-rest.com</a></span></div>
   </section>
 </main>
-
 <footer>
   <svg class="logo" viewBox="0 0 113 37" role="img" aria-label="차곡"><path fill="currentColor" d="M44.352 36.8642V0.576191H50.752V1.85619H57.472V7.93619H50.752V36.8642H44.352ZM-2.92063e-05 30.5922C9.79197 26.5602 14.528 19.2642 16.256 12.9282V9.79219H1.79197V3.64819H16.256V0.000190735H22.656V3.64819H37.184V9.79219H22.656V12.8642C24.32 18.6242 29.12 25.2802 38.912 29.3122L36.608 34.8162C28.224 31.4242 22.784 25.9202 19.584 20.5442C16.512 26.4962 10.944 32.5762 2.30397 36.0962L-2.92063e-05 30.5922ZM60.655 23.1042V16.9602H83.567V11.6482H89.967V16.9602H112.879V23.1042H60.655ZM61.295 31.4242V25.2802H112.367V36.8642H105.967V31.4242H61.295ZM61.935 6.72019V0.576191H111.023V14.7202H104.623V6.72019H61.935Z"/></svg>
   <!-- TODO before launch: 사업자 정보(상호·대표·사업자번호·통신판매업 신고번호·주소·연락처) -->
-  <span>© 2026 차곡 · dip-rest.com</span>
+  <span>© 2026 차곡. 화면 속 작품과 금액은 예시예요.</span>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+const $ = s => document.querySelector(s), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// phones: a bottom apply button while neither the hero's nor the last one is on screen
+const seen = new Set(), big = document.querySelectorAll(".bar .btn, .end .btn");
+const io = new IntersectionObserver(es => {
+  es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+  document.body.classList.toggle("docked", !seen.size);
+});
+big.forEach(b => io.observe(b));
+
+// cover: eight moments of one video
+const spots = ["30% 40%", "38% 20%", "62% 70%", "92% 30%", "78% 55%", "98% 88%", "8% 80%", "45% 95%"];
+$(".cells").innerHTML = spots.map((p, i) => `<button type="button" aria-label="${i + 1}번째 장면" aria-pressed="${!i}" style="background-position:${p}"></button>`).join("");
+$(".cells").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  [...b.parentNode.children].forEach(x => x.setAttribute("aria-pressed", x === b));
+  $(".cover .big").style.backgroundPosition = b.style.backgroundPosition;
+};
+
+// order sheet
+const order = on => { $(".phone").classList.toggle("open", on); $(".buy").setAttribute("aria-expanded", on); };
+$(".buy").onclick = () => order(true);
+$(".sheet button").onclick = () => { order(false); $(".buy").focus({ preventScroll: true }); };
+
+// taste: chosen kinds move to the front of the shelf, each tile slides from where it was
+const works = [["찻잔", "chadogu-teacup-bowl", "분청 찻잔"], ["홍차", "daje-black-tea", "홍차"], ["다관·주전자", "chadogu-teapot", "백자 다관"],
+  ["녹차", "daje-green-tea", "우전 녹차"], ["보이차", "daje-puer-tea", "보이차"], ["다관·주전자", "chadogu-gaiwan-pitcher", "백자 개완"]];
+const shelf = $(".shelf"), picked = new Set();
+shelf.innerHTML = works.map(w => `<li><img src="assets/tiles/${w[1]}.png" alt="" width="228" height="228">${w[2]}</li>`).join("");
+const tiles = [...shelf.children];
+$(".chips").innerHTML = ["녹차", "홍차", "보이차", "찻잔", "다관·주전자"].map(k => `<button type="button" aria-pressed="false">${k}</button>`).join("");
+$(".chips").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const k = b.textContent; picked.has(k) ? picked.delete(k) : picked.add(k);
+  b.setAttribute("aria-pressed", picked.has(k));
+  const was = tiles.map(t => t.getBoundingClientRect());
+  const hit = tiles.map((_, i) => picked.has(works[i][0]));
+  tiles.forEach((t, i) => t.classList.toggle("hit", hit[i]));
+  shelf.classList.toggle("all", !picked.size);
+  shelf.append(...tiles.filter((_, i) => hit[i]), ...tiles.filter((_, i) => !hit[i]));
+  if (!calm) tiles.forEach((t, i) => {
+    const r = t.getBoundingClientRect(), x = was[i].left - r.left, y = was[i].top - r.top;
+    if (x || y) t.animate([{ transform: `translate(${x}px,${y}px)` }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" });
+  });
+};
+
+// fee: 10%, rounded down like the server does
+const won = n => n.toLocaleString("ko-KR") + "원";
+const calc = () => { const p = +$("#price").value, f = Math.floor(p / 10); $("#priceOut").value = won(p); $("#feeOut").value = "-" + won(f); $("#getOut").value = won(p - f); };
+$("#price").oninput = calc; calc();
+</script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -404,15 +332,9 @@
 <script type="module">
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-
-gsap.registerPlugin(ScrollTrigger, SplitText);
-ScrollTrigger.config({ ignoreMobileResize: true });   // no re-layout jumps when the mobile URL bar slides
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const small = innerWidth < 760;
-
-// Shared scene state; GSAP tweens these, the render loop reads them.
-// alpha: entrance fade (time-based); dim/light: scroll-scrubbed, kept separate so scrubs never record a mid-entrance alpha.
-const state = { alpha: 0, dim: 1, g: 0, light: 0, craft: 0 };
+const state = { alpha: 0, craft: 0 };
 
 /* ---------- three.js: leaves, porcelain cup, tea ---------- */
 const canvas = document.getElementById("leaves");
@@ -428,7 +350,7 @@ const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.75;
-const darkBg = new THREE.Color("#16301F"), lightBg = new THREE.Color("#EEF0E8");
+const darkBg = new THREE.Color("#16301F");
 scene.fog = new THREE.Fog(darkBg.clone(), 12, 28);
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 60);
 camera.position.z = 11;
@@ -489,19 +411,10 @@ function leafGeometry() {
     p.setXYZ(i, x, v, x * x * 2.0 + 0.06 * Math.sin(t * 5.5) - 0.04 * Math.abs(u));
   }
   g.computeVertexNormals();
-  // Morph target: the same leaf unfurled and lying flat, as it does once steeped.
-  const flat = p.clone(), fn = g.attributes.normal.clone();
-  for (let i = 0; i < flat.count; i++) {
-    const x = flat.getX(i) * 1.05, v = flat.getY(i);
-    flat.setXYZ(i, x, v, 0.015 * Math.sin((v + 0.5) * 7 + x * 9));
-    fn.setXYZ(i, 0, 0, 1);
-  }
-  g.morphAttributes.position = [flat];
-  g.morphAttributes.normal = [fn];
   return g;
 }
 
-const COUNT = small ? 80 : 140;
+const COUNT = small ? 36 : 90;
 const leafMat = new THREE.MeshPhysicalMaterial({
   map: leafMap, side: THREE.DoubleSide, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.5,
   sheen: 0.4, sheenColor: new THREE.Color("#dfe8c4"), sheenRoughness: 0.6,
@@ -517,113 +430,15 @@ const oxidized = new THREE.Color("#A8915A");
 const data = [];
 for (let i = 0; i < COUNT; i++) {
   data.push({
-    x: rnd(-1, 1), y: rnd(-1, 1), z: rnd(-9, 2.5),
+    x: Math.random() < (small ? 0.5 : 0.12) ? rnd(-1, 0) : rnd(0.05, 1), y: rnd(-1, 1), z: rnd(-9, 2.5),
     rx: rnd(0, 6.28), ry: rnd(0, 6.28), rz: rnd(0, 6.28),
     sx: rnd(-0.5, 0.5), sy: rnd(-0.4, 0.4), sz: rnd(-0.3, 0.3),
     fall: rnd(0.6, 1.4), ph: rnd(0, 6.28), s: rnd(0.55, 1.2),
-    r: Math.sqrt(Math.random()), dy: Math.random() < 0.3 ? rnd(0.0, 0.012) : rnd(-0.16, -0.02),
-    tilt: rnd(-0.35, 0.35), delay: Math.random(), cupped: i % 4 === 0,
   });
   data[i].color = (Math.random() < 0.08 ? oxidized : palette[i % palette.length]).clone();
   leaves.setColorAt(i, data[i].color);
 }
-const wetLeaf = new THREE.Color("#3F5A26"), tmpColor = new THREE.Color();
-const morpher = new THREE.Mesh(leaves.geometry);
-morpher.morphTargetInfluences = [0];
-for (let i = 0; i < COUNT; i++) leaves.setMorphAt(i, morpher);
-
-/* Porcelain tea bowl (백자 찻사발), lathed from an outer and inner profile in unit size (rim radius 1). */
-const LEVEL = 0.02;                                 // tea surface height
-const outerPts = [[0, -0.55], [0.33, -0.55], [0.35, -0.6], [0.43, -0.62], [0.46, -0.5],
-  [0.64, -0.36], [0.83, -0.15], [0.95, 0.06], [1.0, 0.22]];
-const innerPts = [[0.965, 0.235], [0.915, 0.06], [0.79, -0.14], [0.6, -0.31], [0.36, -0.43], [0.0, -0.465]];
 const spline = pts => new THREE.SplineCurve(pts.map(([r, y]) => new THREE.Vector2(r, y))).getPoints(60);
-const outer = spline(outerPts), inner = spline(innerPts);
-const lip = [new THREE.Vector2(1.004, 0.232), new THREE.Vector2(0.985, 0.243)];
-const bowlGeo = new THREE.LatheGeometry([...outer, ...lip, ...inner], 160);
-bowlGeo.computeVertexNormals();
-const innerR = (() => {                             // inner wall radius at the tea surface
-  for (let i = 1; i < inner.length; i++) {
-    const a = inner[i - 1], b = inner[i];
-    if ((a.y - LEVEL) * (b.y - LEVEL) <= 0) return a.x + (b.x - a.x) * (LEVEL - a.y) / (b.y - a.y);
-  }
-  return 0.9;
-})();
-
-const glazeRough = tex(512, 512, (x, w, h) => {
-  x.fillStyle = "#555"; x.fillRect(0, 0, w, h);
-  for (let i = 0; i < 1400; i++) {
-    x.fillStyle = `rgba(${Math.random() < 0.5 ? "0,0,0" : "255,255,255"},${rnd(0.03, 0.09)})`;
-    x.beginPath(); x.ellipse(rnd(0, w), rnd(0, h), rnd(4, 40), rnd(2, 12), rnd(0, 3), 0, 7); x.fill();
-  }
-}, false);
-glazeRough.wrapS = glazeRough.wrapT = THREE.RepeatWrapping;
-glazeRough.repeat.set(3, 1);
-const porcelain = new THREE.MeshPhysicalMaterial({
-  color: "#F3F1EA", roughness: 0.55, roughnessMap: glazeRough, clearcoat: 1, clearcoatRoughness: 0.08,
-  sheen: 0.25, sheenColor: new THREE.Color("#e9efe6"), side: THREE.DoubleSide,
-});
-const bowl = new THREE.Mesh(bowlGeo, porcelain);
-bowl.castShadow = bowl.receiveShadow = true;
-
-// Ripple normal map for the tea surface.
-const rippleNormal = tex(256, 256, (x, w, h) => {
-  const img = x.createImageData(w, h), H = (u, v) =>
-    Math.sin(u * 0.19 + Math.sin(v * 0.07) * 2) * 0.5 + Math.sin(Math.hypot(u - 128, v - 128) * 0.21) * 0.7 + Math.sin(v * 0.13 - u * 0.05) * 0.4;
-  for (let v = 0; v < h; v++) for (let u = 0; u < w; u++) {
-    const dx = H(u + 1, v) - H(u - 1, v), dy = H(u, v + 1) - H(u, v - 1);
-    const n = new THREE.Vector3(-dx, -dy, 2).normalize(), k = (v * w + u) * 4;
-    img.data[k] = (n.x * 0.5 + 0.5) * 255; img.data[k + 1] = (n.y * 0.5 + 0.5) * 255; img.data[k + 2] = (n.z * 0.5 + 0.5) * 255; img.data[k + 3] = 255;
-  }
-  x.putImageData(img, 0, 0);
-}, false);
-rippleNormal.wrapS = rippleNormal.wrapT = THREE.RepeatWrapping;
-rippleNormal.center.set(0.5, 0.5);
-
-const thicknessMap = tex(256, 256, (x, w) => {
-  const g = x.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
-  g.addColorStop(0, "#fff"); g.addColorStop(0.7, "#9a9a9a"); g.addColorStop(1, "#303030");
-  x.fillStyle = g; x.fillRect(0, 0, w, w);
-}, false);
-const clearTea = new THREE.Color("#E9F0DA"), steepedTea = new THREE.Color("#B9B444");
-const teaMat = new THREE.MeshPhysicalMaterial({
-  color: "#ffffff", transmission: 1, roughness: 0.03, ior: 1.333, thickness: 0.6, thicknessMap,
-  attenuationColor: clearTea.clone(), attenuationDistance: 4,
-  normalMap: rippleNormal, normalScale: new THREE.Vector2(0.12, 0.12), specularIntensity: 1,
-});
-const tea = new THREE.Mesh(new THREE.CircleGeometry(innerR + 0.005, 128), teaMat);
-tea.rotation.x = -Math.PI / 2;
-tea.position.y = LEVEL;
-
-// Soft shadow the bowl casts on the "table" plane we never draw.
-const shadowTex = tex(256, 256, (x, w) => {
-  const g = x.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
-  g.addColorStop(0, "rgba(0,0,0,0.55)"); g.addColorStop(0.55, "rgba(0,0,0,0.25)"); g.addColorStop(1, "rgba(0,0,0,0)");
-  x.fillStyle = g; x.fillRect(0, 0, w, w);
-});
-const contact = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6),
-  new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.8 }));
-contact.rotation.x = -Math.PI / 2;
-contact.position.y = -0.63;
-
-// Steam: a few soft sprites drifting up from the surface.
-const steamTex = tex(128, 128, (x, w) => {
-  const g = x.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
-  g.addColorStop(0, "rgba(255,255,255,0.9)"); g.addColorStop(1, "rgba(255,255,255,0)");
-  x.fillStyle = g; x.fillRect(0, 0, w, w);
-});
-const steam = Array.from({ length: small ? 5 : 9 }, (_, i) => {
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: steamTex, transparent: true, depthWrite: false, opacity: 0, fog: false }));
-  s.userData = { ph: i / (small ? 5 : 9), x: rnd(-0.4, 0.4), z: rnd(-0.4, 0.4) };
-  return s;
-});
-
-const cup = new THREE.Group();
-cup.add(contact, bowl, tea, ...steam);
-cup.rotation.x = 0.95;                              // tip the opening toward the camera
-cup.visible = false;
-scene.add(cup);
-
 /* Celadon cup (청자 찻잔) for the makers section: crackled glaze, unglazed clay foot ring. */
 const crackle = tex(1024, 512, (x, w, h) => {
   x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
@@ -675,8 +490,7 @@ addEventListener("pointermove", e => {
   spin.tilt = THREE.MathUtils.clamp(spin.tilt + (e.clientY - spin.y) * 0.008, -1.1, 1.1); spin.y = e.clientY;
 });
 
-let halfH = 1, halfW = 1, cupR = 1.7;
-let lastW = 0, lastH = 0;
+let halfH = 1, halfW = 1, lastW = 0, lastH = 0;
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
   if (w === lastW && h === lastH) return;   // URL-bar scrolls fire resize without changing the canvas
@@ -686,255 +500,49 @@ function resize() {
   camera.updateProjectionMatrix();
   halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
   halfW = halfH * camera.aspect;
-  cupR = Math.min(2.1, halfW * 0.7);
-  cup.scale.setScalar(cupR);
 }
 resize();
 addEventListener("resize", resize);
 
-const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-addEventListener("pointermove", e => {
-  mouse.tx = (e.clientX / innerWidth) * 2 - 1;
-  mouse.ty = (e.clientY / innerHeight) * 2 - 1;
-});
-
-const dummy = new THREE.Object3D();
-const qFree = new THREE.Quaternion(), qPool = new THREE.Quaternion(), qLocal = new THREE.Quaternion();
-const e3 = new THREE.Euler(), vPool = new THREE.Vector3();
-const clock = new THREE.Clock();
-const smooth = x => x * x * (3 - 2 * x);
-const clamp01 = x => Math.min(1, Math.max(0, x));
+const dummy = new THREE.Object3D(), clock = new THREE.Clock();
+const clamp01 = x => Math.min(1, Math.max(0, x)), smooth = x => x * x * (3 - 2 * x);
 const wrap = (v, h) => ((((v + h) % (2 * h)) + 2 * h) % (2 * h)) - h;
+const craftEl = document.getElementById("craft"), darkEls = document.querySelectorAll(".hero, .craft, .end");
 let scrollS = scrollY;
 
 function frame() {
-  const t = reduce ? 0 : clock.getElapsedTime();
+  requestAnimationFrame(frame);
   scrollS += (scrollY - scrollS) * 0.08;
-  mouse.x += (mouse.tx - mouse.x) * 0.04;
-  mouse.y += (mouse.ty - mouse.y) * 0.04;
-
-  // Cup rises into frame over the first half of g, the tea steeps over the second.
-  const rise = smooth(clamp01(state.g / 0.45));
-  const steep = smooth(clamp01((state.g - 0.5) / 0.5));
-  cup.visible = rise > 0.001;
-  cup.position.set(0, 0.35 - (1 - rise) * (halfH + cupR * 1.6), 0);
-  cup.rotation.x = 0.95 - mouse.y * 0.06;
-  cup.rotation.y = mouse.x * 0.12 + t * 0.02;
-  cup.updateMatrixWorld();
-  teaMat.attenuationColor.copy(clearTea).lerp(steepedTea, steep);
-  teaMat.attenuationDistance = THREE.MathUtils.lerp(6, 0.75, steep);
-  rippleNormal.rotation = -t * 0.35;
-  steam.forEach(s => {
-    const k = (t * 0.12 + s.userData.ph) % 1;
-    s.position.set(s.userData.x + Math.sin(t * 0.6 + s.userData.ph * 9) * 0.1, LEVEL + 0.1 + k * 1.4, s.userData.z);
-    s.scale.setScalar(0.5 + k * 1.1);
-    s.material.opacity = Math.sin(k * Math.PI) * 0.07 * steep;
-  });
+  // light sections cover the canvas, so draw only while a dark one is on screen
+  if (![...darkEls].some(el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; })) return;
+  const t = reduce ? 0 : clock.getElapsedTime();
+  state.alpha = reduce ? 1 : clamp01(t / 2);
+  const box = craftEl.getBoundingClientRect();
+  state.craft = clamp01(-box.top / (box.height - innerHeight));
+  const cp = state.craft, near = smooth(clamp01(1 - Math.max(box.top, innerHeight - box.bottom) / (innerHeight * 0.6)));
+  const craftIn = smooth(clamp01(cp / 0.12)) * smooth(clamp01((1 - cp) / 0.12));
 
   const spanX = halfW + 2.5, spanY = halfH + 2;
   for (let i = 0; i < COUNT; i++) {
-    const d = data[i];
-    const near = (d.z + 9) / 11.5;                  // 0 far .. 1 near camera
-    // Free drift: slow fall, gust sway, and scroll lifts nearer leaves faster (parallax).
-    const fx = d.x * spanX + Math.sin(t * 0.5 + d.ph) * 0.5 + mouse.x * near * 0.7;
-    const fy = wrap(d.y * spanY - t * 0.16 * d.fall + scrollS * 0.0024 * (0.35 + near), spanY);
-    const fz = d.z;
-    const gi = smooth(clamp01((state.g - 0.3) * 2.2 - d.delay * 0.55));
-    qFree.setFromEuler(e3.set(d.rx + t * d.sx, d.ry + t * d.sy, d.rz + t * d.sz));
-    if (d.cupped) {
-      // Settle into the bowl: swirl around its axis, lie in the tea, submerged or floating.
-      const a = d.ph + t * (0.25 + (1 - d.r) * 0.55) + state.g * 2;
-      const rr = d.r * innerR * 0.82;
-      vPool.set(Math.cos(a) * rr, LEVEL + d.dy, Math.sin(a) * rr).applyMatrix4(cup.matrixWorld);
-      qLocal.setFromEuler(e3.set(-Math.PI / 2 + d.tilt * (d.dy > 0 ? 0.2 : 1), -a, 0, "YXZ"));
-      qPool.copy(cup.quaternion).multiply(qLocal);
-      dummy.position.set(fx + (vPool.x - fx) * gi, fy + (vPool.y - fy) * gi, fz + (vPool.z - fz) * gi);
-      dummy.quaternion.slerpQuaternions(qFree, qPool, gi);
-      dummy.scale.setScalar(d.s * (1 - gi * 0.5) * (small ? 0.85 : 1));
-      morpher.morphTargetInfluences[0] = smooth(clamp01(gi * 1.2 - 0.1)) * (0.55 + 0.45 * steep);
-      leaves.setMorphAt(i, morpher);
-      leaves.setColorAt(i, tmpColor.copy(d.color).lerp(wetLeaf, gi * (0.25 + 0.45 * steep)));
-    } else {
-      // The rest are blown out of frame so the bowl reads.
-      dummy.position.set(fx + fx * 1.4 * gi, fy + fy * 0.8 * gi, fz);
-      dummy.quaternion.copy(qFree);
-      dummy.scale.setScalar(d.s * (small ? 0.85 : 1));
-    }
+    const d = data[i], close = (d.z + 9) / 11.5;
+    dummy.position.set(d.x * spanX + Math.sin(t * 0.5 + d.ph) * 0.5, wrap(d.y * spanY - t * 0.16 * d.fall + scrollS * 0.0024 * (0.35 + close), spanY), d.z);
+    dummy.rotation.set(d.rx + t * d.sx, d.ry + t * d.sy, d.rz + t * d.sz);
+    dummy.scale.setScalar(d.s * (small ? 0.85 : 1) * (1 - near * 0.999));
     dummy.updateMatrix();
     leaves.setMatrixAt(i, dummy.matrix);
   }
   leaves.instanceMatrix.needsUpdate = true;
-  leaves.instanceColor.needsUpdate = true;
-  if (leaves.morphTexture) leaves.morphTexture.needsUpdate = true;
 
-  // Makers' cup: rises in while #craft is pinned, turns with scroll and drag, then tips forward to show the foot.
-  const cp = state.craft;
-  const craftIn = smooth(clamp01(cp / 0.12)) * smooth(clamp01((1 - cp) / 0.12));
   const turn = clamp01((cp - 0.1) / 0.78);
-  if (!spin.down) { spin.rot += spin.vel; spin.vel *= 0.94; spin.tilt *= 0.93; }   // tilt settles back when let go
+  if (!spin.down) { spin.rot += spin.vel; spin.vel *= 0.94; spin.tilt *= 0.93; }
   craft.visible = craftIn > 0.001;
   craft.scale.setScalar((small ? 1.5 : 2.5) * (0.85 + 0.15 * craftIn));
   craft.position.set(small ? 0 : halfW * 0.42, (small ? -halfH * 0.3 : 0) - (1 - craftIn) * 3, 1.5);
   craft.rotation.set(0.42 - smooth(clamp01((turn - 0.62) / 0.3)) * 1.55 + spin.tilt, turn * Math.PI * 2.2 + spin.rot + t * 0.05, 0);
-  leaves.position.z = -craftIn * 28;                 // leaves retreat into the fog so the cup reads
-  leaves.scale.setScalar(1 - craftIn * 0.999);
-
-  canvas.style.opacity = state.alpha * THREE.MathUtils.lerp(state.dim * (1 - state.light * 0.35), 1, craftIn);
-  scene.fog.color.copy(darkBg).lerp(lightBg, state.light);
-  camera.position.x = mouse.x * 0.35;
-  camera.position.y = -mouse.y * 0.25;
-  camera.lookAt(0, 0, 0);
+  canvas.style.opacity = state.alpha;
   renderer.render(scene, camera);
-  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-
-/* ---------- liquid reveal: stir the grey photo and colour shows through ---------- */
-{
-  const el = document.getElementById("stirCanvas");
-  const r = new THREE.WebGLRenderer({ canvas: el, antialias: false });
-  r.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
-  const trail = document.createElement("canvas"); trail.width = trail.height = 256;
-  const tc = trail.getContext("2d"); tc.fillStyle = "#000"; tc.fillRect(0, 0, 256, 256);
-  const trailTex = new THREE.CanvasTexture(trail);
-  const photo = new THREE.TextureLoader().load("assets/hero.jpg");
-  photo.colorSpace = THREE.SRGBColorSpace;
-  const mat = new THREE.ShaderMaterial({
-    uniforms: { uPhoto: { value: photo }, uTrail: { value: trailTex }, uTime: { value: 0 } },
-    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
-    fragmentShader: `
-      uniform sampler2D uPhoto, uTrail; uniform float uTime; varying vec2 vUv;
-      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-      float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-        return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
-      void main(){
-        vec2 uv = vUv;
-        float n = noise(uv * 7.0 + uTime * 0.25) - 0.5;
-        float m = texture2D(uTrail, uv + n * 0.04).r;
-        float reveal = smoothstep(0.15, 0.55, m);
-        // bend the photo along the trail's slope so the edge reads as a water surface
-        float e = 0.012;
-        vec2 g = vec2(texture2D(uTrail, uv + vec2(e, 0)).r - texture2D(uTrail, uv - vec2(e, 0)).r,
-                      texture2D(uTrail, uv + vec2(0, e)).r - texture2D(uTrail, uv - vec2(0, e)).r);
-        vec3 col = texture2D(uPhoto, uv - g * 0.05).rgb;
-        vec3 mono = vec3(dot(col, vec3(0.299, 0.587, 0.114))) * vec3(0.94, 1.0, 0.96);
-        vec3 c = mix(mono, col, reveal) + length(g) * 0.35 * smoothstep(0.1, 0.3, m);
-        gl_FragColor = vec4(c, 1.0);
-        #include <colorspace_fragment>
-      }`,
-  });
-  const sc = new THREE.Scene();
-  sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
-  const cam = new THREE.Camera();
-  const size = () => { if (el.width !== Math.round(el.clientWidth * r.getPixelRatio())) r.setSize(el.clientWidth, el.clientHeight, false); };
-  size(); addEventListener("resize", size);
-
-  let last = null, idle = 0, visible = false;
-  const pt = { x: 0.5, y: 0.5, fresh: false };
-  el.addEventListener("pointermove", e => {
-    const b = el.getBoundingClientRect();
-    pt.x = (e.clientX - b.left) / b.width; pt.y = (e.clientY - b.top) / b.height; pt.fresh = true;
-  });
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(el);
-  const blob = (x, y) => {
-    const g = tc.createRadialGradient(x, y, 0, x, y, 40);
-    g.addColorStop(0, "rgba(255,255,255,0.55)"); g.addColorStop(1, "rgba(255,255,255,0)");
-    tc.fillStyle = g; tc.fillRect(x - 40, y - 40, 80, 80);
-  };
-  const clock2 = new THREE.Clock();
-  (function loop() {
-    requestAnimationFrame(loop);
-    if (!visible) return;
-    const t = clock2.getElapsedTime();
-    tc.fillStyle = "rgba(0,0,0,0.018)"; tc.fillRect(0, 0, 256, 256);   // the water slowly settles
-    let cur = null;
-    if (pt.fresh) { cur = { x: pt.x, y: pt.y }; pt.fresh = false; idle = 0; }
-    else if ((idle += 1 / 60) > 1.8 && !reduce) {                     // nobody stirring: stir by itself (also covers touch)
-      cur = { x: 0.5 + 0.32 * Math.sin(t * 1.5), y: 0.5 + 0.34 * Math.sin(t * 2.1 + 1) };
-    }
-    if (cur) {
-      const from = last || cur, steps = 6;
-      for (let i = 1; i <= steps; i++) blob((from.x + (cur.x - from.x) * i / steps) * 256, (from.y + (cur.y - from.y) * i / steps) * 256);
-      last = cur;
-    } else last = null;
-    trailTex.needsUpdate = true;
-    mat.uniforms.uTime.value = t;
-    r.render(sc, cam);
-  })();
-}
-
-/* ---------- GSAP ---------- */
-document.fonts.ready.then(() => {
-  // One orchestrated entrance: leaves surface, then the headline rises line by line.
-  if (reduce) {
-    state.alpha = 0.95;
-  } else {
-    const split = SplitText.create(".hero-title", { type: "words", mask: "words" });
-    gsap.timeline()
-      .to(state, { alpha: 0.95, duration: 2.6, ease: "power2.out" }, 0)
-      .from(split.words, { yPercent: 110, duration: 1.3, ease: "expo.out", stagger: 0.06 }, 0.3)
-      .from(".hero-sub, .top", { autoAlpha: 0, y: 14, duration: 1, stagger: 0.12, ease: "power2.out" }, 0.9);
-  }
-
-  // Steep: leaves gather and spiral into the cup, the words surface, then the leaves are released
-  // into the background before the phone arrives. One timeline so g has a single owner.
-  // Units ≈ viewport heights: steep "top 60%" → steep end is 2.6, then 0.85 more to "#feed top 15%".
-  gsap.timeline({ scrollTrigger: { trigger: "#steep", start: "top 60%", endTrigger: "#feed", end: "top 15%", scrub: 1.2 } })
-    .to(state, { g: 1, duration: 1.5, ease: "none" }, 0)
-    .to(".steep h2", { opacity: 1, duration: 0.4 }, 1.2)
-    .to(".steep p", { opacity: 1, duration: 0.4 }, 1.6)
-    .to(state, { g: 0, dim: 0.45, duration: 0.85, ease: "none" }, 2.6);
-
-  const steps = gsap.utils.toArray(".steps li");
-  gsap.timeline({
-    scrollTrigger: {
-      trigger: "#feed", start: "top top", end: "bottom bottom", scrub: 0.8,
-      onUpdate: self => {
-        const n = self.progress < 0.36 ? 0 : self.progress < 0.7 ? 1 : 2;
-        steps.forEach((li, i) => li.classList.toggle("on", i === n));
-      },
-    },
-  })
-    .to(".track", { yPercent: -33.3334, duration: 1, ease: "power2.inOut" }, 0.3)
-    .to(".track", { yPercent: -66.6667, duration: 1, ease: "power2.inOut" }, 1.6)
-    .to(".track", { yPercent: -33.3334, duration: 0.8, ease: "power2.inOut" }, 2.7)
-    .to(".sheet", { yPercent: -105, duration: 0.6, ease: "power3.out" }, 2.9)
-    .to({}, { duration: 0.4 });
-
-  // Stack: the page turns porcelain and pieces land one on another.
-  gsap.timeline({ scrollTrigger: { trigger: "#stack", start: "top 85%", end: "top 15%", scrub: true } })
-    .to(document.documentElement, { "--bg": "#EEF0E8", "--ink": "#16301F", "--ink-soft": "rgba(22,48,31,0.7)", duration: 1, ease: "none" }, 0)
-    .to(state, { light: 1, duration: 1, ease: "none" }, 0);
-
-  const pieces = gsap.utils.toArray(".piece");
-  const tilt = [-4, 3, -2, 5, -1];
-  const pile = gsap.timeline({ scrollTrigger: { trigger: "#stack", start: "top top", end: "bottom bottom", scrub: 1 } });
-  pieces.forEach((el, i) => {
-    pile.fromTo(el,
-      { y: () => innerHeight * 1.1, rotation: tilt[i] * 4, x: (i % 2 ? 1 : -1) * 60 },
-      { y: -i * 10, rotation: tilt[i], x: (i % 2 ? 1 : -1) * 4, duration: 1, ease: "power3.out" },
-      i * 0.55);
-  });
-  pile.to({}, { duration: 0.6 });
-
-  // Makers: the kiln door opens into a full-bleed photo; the page turns dark again underneath it.
-  gsap.timeline({ scrollTrigger: { trigger: "#makers", start: "top top", end: "bottom bottom", scrub: 1 } })
-    .fromTo(".door", { clipPath: small ? "inset(32% 14% 32% 14% round 22px)" : "inset(28% 36% 28% 36% round 28px)" },
-      { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1, ease: "power2.inOut" }, 0)
-    .fromTo(".door img", { scale: 1.3 }, { scale: 1, duration: 1, ease: "power2.inOut" }, 0)
-    .to(".makers .before", { opacity: 0, y: -24, duration: 0.3 }, 0.1)
-    .to(".scrim", { opacity: 1, duration: 0.4 }, 0.8)
-    .to(".makers .after", { opacity: 1, duration: 0.4 }, 0.95)
-    .to({}, { duration: 0.5 });
-  gsap.timeline({ scrollTrigger: { trigger: "#craft", start: "top bottom", end: "top 55%", scrub: true } })
-    .fromTo(document.documentElement,
-      { "--bg": "#EEF0E8", "--ink": "#16301F", "--ink-soft": "rgba(22,48,31,0.7)" },
-      { "--bg": "#16301F", "--ink": "#EEF0E8", "--ink-soft": "rgba(238,240,232,0.68)", duration: 1, ease: "none", immediateRender: false }, 0)
-    .fromTo(state, { light: 1 }, { light: 0, duration: 1, ease: "none", immediateRender: false }, 0);
-  ScrollTrigger.create({ trigger: "#craft", start: "top top", end: "bottom bottom", onUpdate: self => { state.craft = self.progress; } });
-
-  ScrollTrigger.refresh();
-});
 </script>
 </body>
 </html>
